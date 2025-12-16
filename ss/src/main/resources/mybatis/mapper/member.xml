@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sp.app.mapper.MemberMapper">
+
+    <!-- loginId로 회원 조회 (Spring Security 로그인용) -->
+    <select id="findByLoginId" parameterType="string" resultType="com.sp.app.model.Member">
+        SELECT 
+            MEMBER_ID AS memberId,
+            LOGIN_ID AS loginId,
+            PASSWORD AS password,
+            NAME AS name,
+            ROLE AS role,
+            STATUS AS status,
+            PHONE_NUMBER AS phoneNumber,
+            EMAIL AS email,
+            LAST_LOGIN_AT AS lastLoginAt,
+            LOGIN_FAIL_COUNT AS loginFailCount,
+            CREATED_AT AS createdAt,
+            UPDATED_AT AS updatedAt
+        FROM MEMBER
+        WHERE LOGIN_ID = #{loginId}
+    </select>
+
+    <!-- memberId로 회원 조회 -->
+    <select id="findById" parameterType="long" resultType="com.sp.app.model.Member">
+        SELECT 
+            MEMBER_ID AS memberId,
+            LOGIN_ID AS loginId,
+            PASSWORD AS password,
+            NAME AS name,
+            ROLE AS role,
+            STATU_FAIL_COUNT AS loginFailCount,
+            CREATED_AT AS createdAt,
+            UPDAS AS status,
+            PHONE_NUMBER AS phoneNumber,
+            EMAIL AS email,
+            LAST_LOGIN_AT AS lastLoginAt,
+            LOGINTED_AT AS updatedAt
+        FROM MEMBER
+        WHERE MEMBER_ID = #{memberId}
+    </select>
+
+    <!-- 마지막 로그인 시각 업데이트 -->
+    <update id="updateLastLoginAt" parameterType="string">
+        UPDATE MEMBER
+        SET LAST_LOGIN_AT = SYSTIMESTAMP,
+            UPDATED_AT = SYSTIMESTAMP
+        WHERE LOGIN_ID = #{loginId}
+    </update>
+
+    <!-- 로그인 실패 횟수 증가 -->
+    <update id="loginFailCount" parameterType="string">
+        UPDATE MEMBER
+        SET LOGIN_FAIL_COUNT = LOGIN_FAIL_COUNT + 1,
+            UPDATED_AT = SYSTIMESTAMP
+        WHERE LOGIN_ID = #{loginId}
+    </update>
+
+    <!-- 로그인 실패 횟수 초기화 -->
+    <update id="resetLoginFailCount" parameterType="string">
+        UPDATE MEMBER
+        SET LOGIN_FAIL_COUNT = 0,
+            UPDATED_AT = SYSTIMESTAMP
+        WHERE LOGIN_ID = #{loginId}
+    </update>
+
+</mapper>
